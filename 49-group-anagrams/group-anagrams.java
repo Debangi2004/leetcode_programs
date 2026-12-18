@@ -1,40 +1,28 @@
-
-
 class Solution {
-    public String getSignature(String s) {
-        int[] count = new int[26];
-        for (char c : s.toCharArray()) {
-            count[c - 'a']++;
+    public List<List<String>> groupAnagrams(String[] str) {
+        List<List<String>> ans=new ArrayList<>();
+        int n =str.length;
+        HashMap<String, List<String>> hash = new HashMap<>();
+        for(int i =0;i<n;i++){
+            String sig=getSignature(str[i]);
+            if(!hash.containsKey(sig)) hash.put(sig,new ArrayList<>());
+            hash.get(sig).add(str[i]);
+        }
+        ans.addAll(hash.values());
+        return ans;
+    }
+    private String getSignature(String s){
+        int hash[]=new int[26];
+        for(char ch :s.toCharArray()){
+            hash[ch-'a']++;
         }
 
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 26; i++) {
-            if (count[i] != 0) {
-                sb.append((char) ('a' + i)).append(count[i]);
+        StringBuilder sb=new StringBuilder();
+        for(int i =0;i<26;i++){
+            if(hash[i]!=0){
+                sb.append((char)(i+'a')).append(hash[i]);
             }
         }
         return sb.toString();
     }
-
-    public List<List<String>> groupAnagrams(String[] strs) {
-        List<List<String>> result = new ArrayList<>();
-        Map<String, List<String>> groups = new HashMap<>();
-
-        for (String s : strs) {
-            String sig = getSignature(s);
-
-            if (!groups.containsKey(sig)) {
-                groups.put(sig, new ArrayList<>());
-            }
-
-            groups.get(sig).add(s);
-
-            //groups.computeIfAbsent(getSignature(s), k -> new ArrayList<>()).add(s);
-        }
-
-        result.addAll(groups.values());
-
-        return result;
-    }
 }
-
