@@ -18,6 +18,6 @@ class Solution {
         while(i<intervals.length){
             result[j++]=intervals[i++];
         }
-        return java.util.Arrays.copyOf(result,j);
+        return Arrays.copyOf(result,j);
     }
-}
+} 
